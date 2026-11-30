@@ -8,6 +8,8 @@ Synthetic truth models make every estimate and decision exactly scoreable: 4 res
 25 / 50 / 100 wells x random / preferential drilling = 720 datasets, each with 8 variogram types, kriging and sequential
 Gaussian simulation, and two development decisions (where to place 3 wells; which area of interest to develop).
 
+**Plain-language summary:** [docs/Variogram_Study_Summary.pdf](docs/Variogram_Study_Summary.pdf) (5 pages).
+
 ## Findings
 
 **Bottom line: the choice of variogram type barely matters for the decision. What matters is how much unbiased well
