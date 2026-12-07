@@ -111,6 +111,8 @@ rules saved before the new data were generated) and run on new truth models.
 
 ## References
 
+- Anthropic. (2026). *Claude* (Opus 5.5 and Fable 5.2 models) [Large language model]. https://claude.ai. Used to help
+  develop, test and document the code, analysis and figures; the study design, results and conclusions were reviewed by the author.
 - Ahmed, T. (2019). *Reservoir Engineering Handbook* (5th ed.). Gulf Professional Publishing.
 - Deutsch, C. V., and Journel, A. G. (1998). *GSLIB: Geostatistical Software Library and User's Guide* (2nd ed.). Oxford University Press.
 - Dietrich, C. R., and Newsam, G. N. (1997). Fast and exact simulation of stationary Gaussian processes through circulant
