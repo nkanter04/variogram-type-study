@@ -57,14 +57,21 @@ def variogram_panels(exp, models, truth_curves, types=C.VTYPES, ncols=4):
                 ax.scatter(e.h, e.std_value, s=6 + 1.5 * e.npairs, marker=mk, color=col, edgecolors='white', linewidths=0.6, zorder=3)
                 ax.plot(hh, gamma_along(hh, azi, m), '-', color=col, lw=2, label=f'{name} {azi:.0f}°')
         ax.axhline(1, color=C_MUTED, lw=0.8)
-        ax.set_title(f"{lab(vt)}\nnug {m['nug']:.2f}, {m['hmaj']:.0f} / {m['hmin']:.0f} m", fontsize=9.5)
+        ax.set_title(f"{lab(vt)}\nnugget {m['nug']:.2f}, ranges {m['hmaj']:.0f} m (major) / {m['hmin']:.0f} m (minor)",
+                     fontsize=9)
         ax.set_ylim(0, 1.8); ax.set_xlim(0, C.MAX_LAG)
         ax.legend(fontsize=7.5, loc='lower right', frameon=False)
     for ax in axes[-1]:
-        ax.set_xlabel('Lag (m)')
+        ax.set_xlabel('Lag distance (m)')
     for ax in axes[:, 0]:
-        ax.set_ylabel('Standardized value')
-    fig.tight_layout()
+        ax.set_ylabel('Standardized variogram')
+    key = [plt.Line2D([], [], marker='o', ls='', color=C_MUTED, label='experimental points (size = number of pairs)'),
+           plt.Line2D([], [], color=C_MUTED, lw=2, label='fitted model'),
+           plt.Line2D([], [], color=C_MUTED, lw=1, ls='--', label='true variogram of the complete reservoir'),
+           plt.Line2D([], [], color=C_MAJ, lw=2, label='major direction'),
+           plt.Line2D([], [], color=C_MIN, lw=2, label='minor direction')]
+    fig.legend(handles=key, loc='lower center', ncol=5, frameon=False, fontsize=8.5, bbox_to_anchor=(0.5, -0.01))
+    fig.tight_layout(rect=(0, 0.05, 1, 1))
     return fig
 
 
