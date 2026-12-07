@@ -34,7 +34,7 @@ def _usable(curve):
 
 def major_direction(curves, hmax=AZI_HMAX):
     """Direction of greatest continuity: the azimuth whose curve is lowest on average over lags
-    <= hmax (the variogram-map reading taught in PGE 338), smoothed over neighbouring azimuths.
+    <= hmax (as read from a variogram map), smoothed over neighbouring azimuths.
     Returns candidate azimuths ordered best first."""
     score = {}
     for azi, c in curves.groupby('azi'):

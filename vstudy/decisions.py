@@ -1,4 +1,4 @@
-"""Development decisions (PGE 338 Lecture 16c framing: choose the scenario that maximizes value).
+"""Development decisions under uncertainty: choose the option that maximizes value.
 
 Decision 1: place K_WELLS wells, each draining the OOIP within R_DRAIN, at least 2*R_DRAIN apart.
 Decision 2: go/no-go on total OOIP against a threshold.

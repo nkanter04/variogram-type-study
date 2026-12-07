@@ -151,7 +151,7 @@ def aoi_choice(key, method, rule, score, true_aoi):
 
 def simulate_and_decide(stage, key, x, y, ns, all_models, choice, phi, dv_true, v_opt, true_ooip, true_aoi):
     """N_SGS realizations per variogram model (the 8 types and the true variogram; the cross-validation
-    pick reuses its type's). Decisions (PGE 338 Lecture 16c): sgs_ev places the wells that maximize the
+    pick reuses its type's). Decisions under uncertainty: sgs_ev places the wells that maximize the
     expected drained OOIP over the realizations; sgs_p10 the wells that maximize its P10 (risk-averse).
     Each model's fitted standardized variogram is used for the declustered normal scores."""
     base = C.SEED_PILOT if stage == 'pilot' else C.SEED_MAIN
