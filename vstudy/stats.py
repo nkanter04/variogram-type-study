@@ -1,7 +1,7 @@
 """Paired comparisons that respect the study's structure.
 
 The original t-tests treat every (scenario, realization, design) dataset as independent. The
-designs (and well counts) share one truth model, so they are correlated; the honest unit of
+designs (and well counts) share one truth model, so they are correlated; the correct unit of
 replication is the truth model. Here the paired difference is averaged within each truth model
 first (cluster mean), and the t-test is run across truth models. Holm's method controls the
 family-wise error over the alternatives compared in one table.
@@ -54,14 +54,3 @@ def paired_table(df, metric, methods, base='semivariogram', col='method'):
     t = pd.DataFrame([paired(df, metric, m, base, col) for m in methods]).set_index('method')
     t['p_holm'] = holm(t.p_cluster.values)
     return t
-
-
-def cluster_bootstrap(df, fn, n_boot=2000, seed=0):
-    """Percentile CI of a statistic fn(df) by resampling whole truth models."""
-    rng = np.random.default_rng(seed)
-    groups = [g for _, g in df.groupby(TRUTH_KEY)]
-    vals = []
-    for _ in range(n_boot):
-        pick = rng.integers(0, len(groups), len(groups))
-        vals.append(fn(pd.concat([groups[i] for i in pick], ignore_index=True)))
-    return np.percentile(vals, [2.5, 97.5])

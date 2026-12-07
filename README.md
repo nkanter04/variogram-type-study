@@ -83,6 +83,8 @@ python netpay/run_netpay.py
 python netpay/analyze.py
 ```
 
+**Start here:** `Variogram_Type_Study.ipynb` presents the whole project in one notebook (with outputs saved). Notebooks 01-05 expand each part.
+
 The results of all runs are already committed in `results/`, `confirmatory/results/` and `netpay/results/`, so the notebooks open without
 re-running anything. Open them in order; each runs in about a minute:
 

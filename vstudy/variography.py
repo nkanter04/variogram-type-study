@@ -17,9 +17,6 @@ from scipy.spatial import cKDTree
 from . import config as C
 from .models import gamma
 
-RAW = ['semivariogram', 'correlogram', 'general_relative', 'pairwise_relative', 'log', 'rodogram', 'normal_score']
-
-
 def lag_settings(x, y):
     d, _ = cKDTree(np.c_[x, y]).query(np.c_[x, y], k=2)
     xlag = max(20.0, 5.0 * round(np.median(d[:, 1]) / 5.0))

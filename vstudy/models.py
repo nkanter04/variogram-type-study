@@ -43,14 +43,3 @@ def gamma_along(h, azi_dir, m):
     a = np.radians(azi_dir)
     h = np.asarray(h, float)
     return gamma(h * np.sin(a), h * np.cos(a), m)
-
-
-def range_along(azi_dir, m):
-    d = np.radians(azi_dir - m['azi'])
-    return 1.0 / np.sqrt((np.cos(d) / m['hmaj']) ** 2 + (np.sin(d) / m['hmin']) ** 2)
-
-
-def as_model(row):
-    """Pull a model dict out of a pandas row / dict."""
-    return dict(it=int(row['it']), nug=float(row['nug']), azi=float(row['azi']),
-                hmaj=float(row['hmaj']), hmin=float(row['hmin']))
